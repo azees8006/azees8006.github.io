@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Abdul Azees — Electrical and Electronics Engineering student portfolio.">
+  <title>Abdul Azees | EEE Engineering Portfolio</title>
+  <style>
+    :root{--navy:#12345b;--blue:#1769aa;--sky:#eaf4ff;--ink:#172b43;--muted:#61748b;--line:#dce7f2;--white:#fff}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);background:#f8fbff;line-height:1.65}
+    a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
+    .wrap{width:min(1100px,92%);margin:auto}
+    header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+    nav{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:15px 0}
+    .brand{font-weight:800;color:var(--navy);letter-spacing:.04em}
+    .navlinks{display:flex;gap:20px;flex-wrap:wrap;font-size:.92rem}
+    .hero{padding:82px 0 66px;background:linear-gradient(130deg,#eef6ff,#fff 65%);border-bottom:1px solid var(--line)}
+    .eyebrow{color:var(--blue);font-weight:700;letter-spacing:.13em;text-transform:uppercase;font-size:.78rem}
+    h1{font-size:clamp(2.3rem,6vw,4.5rem);line-height:1.08;color:var(--navy);margin:12px 0}
+    h1 span{color:var(--blue)} .lead{max-width:720px;color:var(--muted);font-size:1.12rem}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+    .btn{display:inline-block;padding:11px 18px;border-radius:9px;font-weight:700;border:1px solid var(--blue)}
+    .primary{background:var(--blue);color:white}.secondary{background:white;color:var(--blue)}
+    section{padding:58px 0;scroll-margin-top:76px}
+    .section-head{margin-bottom:25px}.section-head p{color:var(--muted);margin:5px 0}
+    h2{font-size:1.8rem;color:var(--navy);margin:0}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .card{background:white;border:1px solid var(--line);border-radius:15px;padding:22px;box-shadow:0 5px 18px rgba(24,65,105,.04)}
+    .card h3{color:var(--navy);margin:0 0 7px}.card p{margin:5px 0;color:var(--muted)}
+    .tag{display:inline-block;background:var(--sky);color:#18578e;border-radius:30px;padding:4px 10px;font-size:.78rem;margin:5px 5px 0 0}
+    ul.clean{padding-left:20px;margin:8px 0;color:var(--muted)}
+    .timeline{border-left:3px solid #c9e1fa;padding-left:20px}
+    .notice{background:#fff8e8;border:1px solid #f1dfb7;border-radius:12px;padding:14px 16px;color:#72551b}
+    footer{background:var(--navy);color:#dcecff;padding:28px 0;text-align:center}
+    footer a{color:white}
+    @media(max-width:700px){.grid{grid-template-columns:1fr}.navlinks{gap:10px;font-size:.82rem}nav{align-items:flex-start;flex-direction:column}.hero{padding:58px 0 48px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#home">AA / ENGINEERING</a>
+      <div class="navlinks">
+        <a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a>
+        <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap">
+      <div class="eyebrow">Electrical &amp; Electronics Engineering</div>
+      <h1>Hello, I'm <span>Abdul Azees.</span></h1>
+      <p class="lead">An Electrical and Electronics Engineering student interested in electrical power systems, electronics, embedded technologies and practical engineering problem-solving.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">Explore my projects</a>
+        <a class="btn secondary" href="https://www.linkedin.com/in/abdul-azees-677b8233a/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head"><h2>About Me</h2><p>My academic journey and engineering interests.</p></div>
+      <div class="card">
+        <p>I am pursuing a B.E. in Electrical and Electronics Engineering at B.S. Abdur Rahman Crescent Institute of Science and Technology, Vandalur, Chennai. I am interested in developing a strong foundation across both electrical and electronics domains, learning through laboratory work, simulations and practical projects.</p>
+        <p>My career goal is to build a career in the core engineering field and explore opportunities in both private-sector and government-sector organisations.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" style="background:#f0f6fd">
+    <div class="wrap">
+      <div class="section-head"><h2>Education</h2><p>Academic background.</p></div>
+      <div class="card">
+        <h3>Bachelor of Engineering — Electrical and Electronics Engineering</h3>
+        <p>B.S. Abdur Rahman Crescent Institute of Science and Technology, Vandalur, Chennai</p>
+        <p><strong>Current stage:</strong> Update with your current semester and expected graduation year.</p>
+        <p><strong>CGPA:</strong> Add your verified current CGPA (optional).</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head"><h2>Technical Skills &amp; Knowledge</h2><p>Keep this section limited to tools and topics you can explain or demonstrate.</p></div>
+      <div class="grid">
+        <div class="card"><h3>Engineering domains</h3>
+          <span class="tag">Power Systems</span><span class="tag">Power Electronics</span><span class="tag">Electrical Circuits</span><span class="tag">Embedded Systems</span><span class="tag">VLSI Fundamentals</span><span class="tag">Renewable Energy</span>
+        </div>
+        <div class="card"><h3>Software &amp; tools</h3>
+          <p>Replace these placeholders with your actual proficiency levels.</p>
+          <span class="tag">MATLAB / Simulink — add level</span><span class="tag">Proteus — add level</span><span class="tag">AutoCAD — add level</span><span class="tag">Arduino — add level</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" style="background:#f0f6fd">
+    <div class="wrap">
+      <div class="section-head"><h2>Projects</h2><p>College mini-projects and engineering work.</p></div>
+      <div class="notice">Replace the sample cards below with your real mini-project details before publishing. Do not list proposed or unfinished work as completed.</div>
+      <div class="grid" style="margin-top:18px">
+        <article class="card">
+          <h3>[Mini-project title 1]</h3>
+          <p><strong>Type:</strong> [Hardware / Simulation / Software]</p>
+          <p>[Write 2–3 sentences explaining the problem, your solution and what you personally contributed.]</p>
+          <p><strong>Tools:</strong> [Actual components and software]</p>
+          <p><a href="#">[Add project repository or report link]</a></p>
+        </article>
+        <article class="card">
+          <h3>[Mini-project title 2]</h3>
+          <p><strong>Type:</strong> [Hardware / Simulation / Software]</p>
+          <p>[Explain the objective, implementation and result. Add your individual role.]</p>
+          <p><strong>Tools:</strong> [Actual components and software]</p>
+          <p><a href="#">[Add project repository or report link]</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head"><h2>Internship &amp; Experience</h2><p>Practical exposure and industry learning.</p></div>
+      <div class="card timeline">
+        <h3>TNEB Internship</h3>
+        <p><strong>Details to complete:</strong> Exact office/station, department, dates, duration and activities observed or performed.</p>
+        <p>Add only duties and technical exposure that you actually experienced. A report-preparation task alone should not be described as hands-on work.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications" style="background:#f0f6fd">
+    <div class="wrap">
+      <div class="section-head"><h2>Certifications &amp; Achievements</h2><p>Verified learning and recognitions.</p></div>
+      <div class="card">
+        <p>Add completed courses with certificate title, provider, completion date and (where available) credential link.</p>
+        <p>Courses that are only registered or in progress should be labelled accurately and should not be presented as completed certifications.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head"><h2>Let's Connect</h2><p>Professional networking and collaboration.</p></div>
+      <div class="card">
+        <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/abdul-azees-677b8233a/" target="_blank" rel="noopener">linkedin.com/in/abdul-azees-677b8233a</a></p>
+        <p><strong>GitHub:</strong> Add your GitHub profile URL here.</p>
+        <p><strong>Email:</strong> Add a professional email address you are comfortable making public.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> Abdul Azees · Electrical &amp; Electronics Engineering Portfolio</div></footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
