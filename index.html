@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Abdul Azees — B.Tech Electrical and Electronics Engineering portfolio.">
+  <meta name="theme-color" content="#07111f">
+  <title>Abdul Azees | EEE Portfolio</title>
+  <style>
+    :root {
+      --bg: #07111f; --panel: #0d1b2d; --panel2: #10243a;
+      --blue: #38bdf8; --cyan: #67e8f9; --text: #e8f3ff;
+      --muted: #9db2c9; --line: rgba(125,190,230,.19);
+      --glow: 0 0 28px rgba(56,189,248,.17);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body {
+      margin: 0; color: var(--text); background: var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      line-height: 1.65; overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--cyan); }
+    .container { width: min(1120px, 90%); margin: auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px);
+      background: rgba(7,17,31,.86); border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 70px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { font-weight: 850; letter-spacing: .08em; color: var(--text); }
+    .brand span { color: var(--blue); }
+    .nav-links { display:flex; flex-wrap:wrap; gap:18px; font-size:.88rem; color:var(--muted); }
+    .hero {
+      min-height: 650px; display:flex; align-items:center; position:relative; isolation:isolate;
+      background:
+        linear-gradient(90deg, rgba(7,17,31,.98) 5%, rgba(7,17,31,.84) 55%, rgba(7,17,31,.45)),
+        radial-gradient(ellipse at 78% 48%, rgba(14,165,233,.20), transparent 48%),
+        repeating-linear-gradient(0deg, transparent 0 49px, rgba(56,189,248,.045) 50px),
+        repeating-linear-gradient(90deg, transparent 0 49px, rgba(56,189,248,.045) 50px),
+        #07111f;
+      overflow:hidden; border-bottom:1px solid var(--line);
+    }
+    .hero::before, .hero::after {
+      content:""; position:absolute; z-index:-1; border:1px solid rgba(56,189,248,.22);
+      width:420px; height:420px; border-radius:50%; right:5%; top:15%;
+      box-shadow:0 0 70px rgba(56,189,248,.08), inset 0 0 70px rgba(56,189,248,.06);
+      animation: float 9s ease-in-out infinite;
+    }
+    .hero::after { width:300px; height:300px; right:10%; top:25%; animation-delay:-4s; border-color:rgba(103,232,249,.25); }
+    .hero-content { padding:100px 0; max-width:760px; }
+    .eyebrow { color:var(--cyan); text-transform:uppercase; letter-spacing:.2em; font-size:.76rem; font-weight:800; }
+    h1 { font-size:clamp(2.8rem,7vw,5.8rem); line-height:1.02; letter-spacing:-.055em; margin:18px 0; }
+    h1 span { color:var(--blue); text-shadow:0 0 28px rgba(56,189,248,.28); }
+    .hero-copy { max-width:680px; color:var(--muted); font-size:1.08rem; }
+    .actions { display:flex; flex-wrap:wrap; gap:13px; margin-top:30px; }
+    .button { display:inline-flex; align-items:center; justify-content:center; padding:12px 20px; border-radius:9px; font-weight:750; border:1px solid var(--blue); transition:.25s ease; }
+    .button.primary { color:#03111d; background:linear-gradient(110deg,var(--blue),var(--cyan)); box-shadow:var(--glow); }
+    .button.secondary { color:var(--text); background:rgba(13,27,45,.65); }
+    .button:hover { transform:translateY(-3px); box-shadow:0 0 30px rgba(56,189,248,.25); }
+    .power-line { position:absolute; right:7%; bottom:0; width:min(390px,42vw); height:75%; opacity:.42; pointer-events:none; }
+    .power-line svg { width:100%; height:100%; overflow:visible; }
+    .electric { stroke-dasharray:8 13; animation: current 2.5s linear infinite; }
+    section { padding:82px 0; }
+    .section-kicker { color:var(--blue); text-transform:uppercase; letter-spacing:.18em; font-size:.72rem; font-weight:800; }
+    h2 { font-size:clamp(1.9rem,4vw,2.7rem); line-height:1.15; margin:8px 0 24px; letter-spacing:-.035em; }
+    .section-intro { color:var(--muted); max-width:760px; margin-top:-10px; }
+    .grid { display:grid; grid-template-columns:repeat( auto-fit, minmax(235px,1fr)); gap:18px; margin-top:28px; }
+    .card {
+      background:linear-gradient(145deg,rgba(16,36,58,.94),rgba(9,23,39,.96));
+      border:1px solid var(--line); border-radius:16px; padding:24px;
+      box-shadow:0 12px 35px rgba(0,0,0,.14); transition:transform .25s,border-color .25s;
+    }
+    .card:hover { transform:translateY(-5px); border-color:rgba(56,189,248,.48); }
+    .card h3 { margin:0 0 8px; color:#f2f9ff; font-size:1.12rem; }
+    .card p { margin:6px 0; color:var(--muted); }
+    .icon { width:42px; height:42px; display:grid; place-items:center; border-radius:12px; color:var(--cyan); background:rgba(56,189,248,.10); margin-bottom:16px; font-size:1.25rem; }
+    .chips { display:flex; flex-wrap:wrap; gap:9px; margin-top:18px; }
+    .chip { border:1px solid rgba(56,189,248,.25); color:#b9eaff; background:rgba(56,189,248,.07); border-radius:99px; padding:6px 12px; font-size:.82rem; }
+    .timeline { border-left:2px solid rgba(56,189,248,.45); padding-left:22px; margin:28px 0 0 8px; }
+    .timeline .card { position:relative; }
+    .timeline .card::before { content:""; position:absolute; width:11px; height:11px; border-radius:50%; background:var(--blue); left:-29px; top:28px; box-shadow:0 0 16px var(--blue); }
+    .meta { color:var(--cyan)!important; font-size:.88rem; font-weight:700; }
+    .empty-note { border:1px dashed rgba(125,190,230,.3); border-radius:14px; padding:22px; color:var(--muted); background:rgba(13,27,45,.35); }
+    .contact-links { display:flex; flex-wrap:wrap; gap:12px; margin-top:20px; }
+    .contact-links a { border:1px solid var(--line); padding:10px 15px; border-radius:9px; color:#cceeff; }
+    footer { border-top:1px solid var(--line); padding:28px 0; color:var(--muted); text-align:center; font-size:.9rem; }
+    .reveal { opacity:0; transform:translateY(22px); transition:opacity .7s ease,transform .7s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    @keyframes float { 0%,100%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-18px) rotate(5deg)} }
+    @keyframes current { to { stroke-dashoffset:-42; } }
+    @media (max-width:760px) {
+      .nav { padding:13px 0; align-items:flex-start; flex-direction:column; }
+      .nav-links { gap:10px 15px; }
+      .hero { min-height:590px; }
+      .hero-content { padding:76px 0; }
+      .power-line { right:-18%; width:65vw; opacity:.22; }
+      section { padding:62px 0; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { scroll-behavior:auto!important; animation:none!important; transition:none!important; }
+      .reveal { opacity:1; transform:none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home">AA<span> / EEE</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#about">About</a><a href="#education">Education</a><a href="#interests">Interests</a>
+        <a href="#internship">Internship</a><a href="#projects">Projects</a><a href="#certifications">Certificates</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="power-line" aria-hidden="true">
+        <svg viewBox="0 0 360 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="#38bdf8" stroke-width="2">
+            <path d="M180 35 L95 520 M180 35 L265 520 M95 520 L265 520 M118 390 L242 390 M130 315 L230 315 M145 235 L215 235 M158 160 L202 160 M95 520 L230 315 M265 520 L130 315 M118 390 L215 235 M242 390 L145 235 M130 315 L202 160 M230 315 L158 160"/>
+            <path d="M65 170 H295 M42 205 H318 M80 240 H280" stroke-width="3"/>
+            <path class="electric" d="M0 170 H360 M0 205 H360 M0 240 H360" stroke="#67e8f9" stroke-width="2.5"/>
+          </g>
+          <g fill="#67e8f9"><circle cx="180" cy="35" r="5"/><circle cx="95" cy="520" r="4"/><circle cx="265" cy="520" r="4"/></g>
+        </svg>
+      </div>
+      <div class="container hero-content">
+        <p class="eyebrow">Electrical &amp; Electronics Engineering</p>
+        <h1>Abdul <span>Azees.</span></h1>
+        <p class="hero-copy">B.Tech Electrical and Electronics Engineering student with an interest in electrical power systems, substations, protection concepts and practical engineering learning.</p>
+        <div class="actions">
+          <a class="button primary" href="#internship">Explore my experience</a>
+          <a class="button secondary" href="#contact">Connect with me</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container reveal">
+        <p class="section-kicker">Introduction</p><h2>About Me</h2>
+        <p class="section-intro">I am pursuing B.Tech in Electrical and Electronics Engineering at B.S. Abdur Rahman Crescent Institute of Science and Technology, Vandalur, Chennai. I am currently in the 5th semester, with an expected graduation year of 2028. I am building my foundation in electrical and electronics engineering and working towards a career in the core engineering field.</p>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container reveal">
+        <p class="section-kicker">Academic background</p><h2>Education</h2>
+        <div class="card">
+          <div class="icon" aria-hidden="true">⚡</div>
+          <h3>B.Tech – Electrical and Electronics Engineering</h3>
+          <p>B.S. Abdur Rahman Crescent Institute of Science and Technology</p>
+          <p>Vandalur, Chennai</p>
+          <p class="meta">5th Semester · Expected Graduation: 2028</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="interests">
+      <div class="container reveal">
+        <p class="section-kicker">What I am learning</p><h2>Engineering Interests</h2>
+        <p class="section-intro">Areas of study and technical interests within Electrical and Electronics Engineering.</p>
+        <div class="grid">
+          <article class="card"><div class="icon" aria-hidden="true">ϟ</div><h3>Electrical Power Systems</h3><p>Power generation, transmission, distribution and substation fundamentals.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true">⌁</div><h3>Protection &amp; Switchgear</h3><p>Protection principles, circuit breakers, protective relays and system safety concepts.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true">◈</div><h3>Power Electronics</h3><p>Learning power conversion, converters and their engineering applications.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true">▦</div><h3>Electrical &amp; Electronics</h3><p>Building knowledge of electrical circuits, machines and electronic systems.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="internship">
+      <div class="container reveal">
+        <p class="section-kicker">Industry exposure</p><h2>Internship Experience</h2>
+        <div class="timeline">
+          <article class="card">
+            <h3>TANTRANSCO</h3>
+            <p class="meta">Tamil Nadu Transmission Corporation Limited</p>
+            <p><strong>Duration:</strong> 20 days</p>
+            <p><strong>Experience:</strong> Observational learning</p>
+            <p>Observed the work environment and engineering activities during the internship. This experience provided an opportunity to gain exposure to the power transmission sector and understand how engineering knowledge is applied in an industry setting.</p>
+            <p class="muted">This description reflects observational exposure; it does not claim independent operation, testing or maintenance work.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container reveal">
+        <p class="section-kicker">Engineering work</p><h2>Projects</h2>
+        <div class="empty-note">Project details will be added here when your project information is ready. Only completed or accurately labelled ongoing work should be displayed.</div>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <div class="container reveal">
+        <p class="section-kicker">Learning &amp; credentials</p><h2>Certifications</h2>
+        <div class="empty-note">Your certificate gallery will appear here when you add your actual certificate images and details. No unverified certificates are displayed.</div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container reveal">
+        <p class="section-kicker">Get in touch</p><h2>Let's Connect</h2>
+        <p class="section-intro">For professional networking and engineering-related opportunities, connect with me through LinkedIn or GitHub.</p>
+        <div class="contact-links">
+          <a href="https://www.linkedin.com/in/abdul-azees-677b8233a/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="https://github.com/azees8006" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container">© <span id="year"></span> Abdul Azees · B.Tech EEE Portfolio</div></footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(section => observer.observe(section));
+  </script>
+</body>
+</html>
