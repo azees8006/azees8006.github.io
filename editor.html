@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdul Azees | Portfolio Editor</title>
+<style>
+:root{--bg:#071525;--panel:#102943;--line:#28445f;--blue:#39a8ff;--cyan:#66e0ff;--white:#eff8ff;--muted:#b1c4d6}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#061323,#0d2741);color:var(--white);font:16px/1.5 Arial,sans-serif}
+main{max-width:900px;margin:35px auto;padding:20px}.top,.card{background:#0c2036;border:1px solid var(--line);border-radius:15px;padding:22px;margin-bottom:18px}
+h1{margin:0 0 6px;color:white}h2{color:var(--cyan);font-size:1.2rem;margin:0 0 14px}.muted{color:var(--muted)}label{display:block;margin:13px 0 6px;font-weight:700}
+input,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #3b5a76;background:#071827;color:white;font:inherit}textarea{min-height:90px;resize:vertical}
+button{border:0;border-radius:8px;padding:12px 17px;background:var(--blue);color:#031321;font-weight:800;font-size:15px;margin:8px 8px 0 0;cursor:pointer}
+.secondary{background:#203d59;color:white}.note{background:#302b18;border:1px solid #77652b;padding:13px;border-radius:9px;color:#ffe9a6}
+#status{color:#9ef2c0;font-weight:bold;min-height:24px}.small{font-size:.9rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+ <div class="top">
+  <h1>AA / EEE — Portfolio Editor</h1>
+  <p class="muted">Edit your portfolio details here, then generate a new index.html to upload to GitHub.</p>
+  <div class="note"><strong>Important:</strong> This is a static GitHub Pages editor. It does not publish changes directly or provide secure online login. After generating the file, upload the downloaded <b>index.html</b> to your repository and commit it. Only then will your public website update.</div>
+ </div>
+ <div class="card">
+  <h2>Personal details</h2>
+  <label>Your name</label><input id="name" value="Abdul Azees">
+  <label>Professional headline</label><input id="headline" value="B.Tech · Electrical & Electronics Engineering">
+  <label>Introduction</label><textarea id="intro">An aspiring electrical engineer interested in power systems, power electronics, embedded technologies and practical engineering solutions.</textarea>
+  <label>About me</label><textarea id="about">I am pursuing a B.Tech in Electrical and Electronics Engineering at B.S. Abdur Rahman Crescent Institute of Science and Technology, Vandalur, Chennai. I enjoy learning how electrical and electronic systems work through coursework, laboratory learning and practical exposure.</textarea>
+ </div>
+ <div class="card">
+  <h2>Education</h2>
+  <label>Institution</label><input id="college" value="B.S. Abdur Rahman Crescent Institute of Science and Technology, Vandalur, Chennai">
+  <label>Current semester</label><input id="semester" value="5th Semester">
+  <label>Expected graduation year</label><input id="graduation" value="2028">
+ </div>
+ <div class="card">
+  <h2>Internship</h2>
+  <label>Organisation</label><input id="internship" value="TANTRANSCO">
+  <label>Duration</label><input id="duration" value="Approximately 20 days">
+  <label>What you did / observed</label><textarea id="internDetails">Observed and gained introductory exposure to electrical power transmission operations and related engineering practices during the internship.</textarea>
+ </div>
+ <div class="card">
+  <h2>Skills and interests</h2>
+  <label>Electrical engineering topics (separate with commas)</label><textarea id="electrical">Electrical Power Systems, Power Electronics, Electrical Machines, Circuit Analysis, Renewable Energy, Electric Vehicles</textarea>
+  <label>Electronics and technology topics (separate with commas)</label><textarea id="electronics">Embedded Systems, VLSI Fundamentals, Electronic Circuits, Engineering Simulation</textarea>
+ </div>
+ <div class="card">
+  <h2>Projects</h2>
+  <label>Project section text</label><textarea id="projects">Project details will be added after the current project is rebuilt and the final technical information is available.</textarea>
+ </div>
+ <div class="card">
+  <h2>Certificates</h2>
+  <label>Certificate title(s) (one per line)</label><textarea id="certs" placeholder="Enter completed certificate names, one per line"></textarea>
+  <label>Upload certificate images (optional)</label><input id="certImages" type="file" accept="image/*" multiple>
+  <p class="small">Selected certificate images will be embedded in the generated website file. Use compressed images for a smaller file.</p>
+ </div>
+ <div class="card">
+  <h2>Contact links</h2>
+  <label>LinkedIn URL</label><input id="linkedin" value="https://www.linkedin.com/in/abdul-azees-677b8233a/">
+  <label>GitHub URL</label><input id="github" value="https://github.com/azees8006">
+ </div>
+ <div class="card">
+  <button onclick="generate()">Generate updated index.html</button>
+  <button class="secondary" onclick="saveDraft()">Save draft on this device</button>
+  <button class="secondary" onclick="loadDraft()">Load saved draft</button>
+  <p id="status"></p>
+  <p class="small">After downloading, go to your GitHub repository → replace the existing root-level index.html → upload this new file → Commit changes. Keep editor.html in the same root folder.</p>
+ </div>
+</main>
+<script>
+const ids=['name','headline','intro','about','college','semester','graduation','internship','duration','internDetails','electrical','electronics','projects','certs','linkedin','github'];
+function val(id){return document.getElementById(id).value.trim()}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function tags(s){return s.split(',').map(x=>x.trim()).filter(Boolean).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}
+function saveDraft(){const d={};ids.forEach(id=>d[id]=val(id));localStorage.setItem('aaPortfolioDraft',JSON.stringify(d));document.getElementById('status').textContent='Draft saved on this device.'}
+function loadDraft(){try{const d=JSON.parse(localStorage.getItem('aaPortfolioDraft')||'{}');ids.forEach(id=>{if(d[id]!==undefined)document.getElementById(id).value=d[id]});document.getElementById('status').textContent='Saved draft loaded.'}catch(e){document.getElementById('status').textContent='No saved draft found.'}}
+async function generate(){
+ const status=document.getElementById('status');status.textContent='Preparing your website file…';
+ const files=[...document.getElementById('certImages').files];
+ const images=await Promise.all(files.map(f=>new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve({name:f.name,data:r.result});r.onerror=reject;r.readAsDataURL(f)})));
+ const certificateCards=val('certs').split('\n').map(x=>x.trim()).filter(Boolean).map((title,i)=>`<article class="card"><h3>${esc(title)}</h3>${images[i]?`<img class="certificate" src="${images[i].data}" alt="${esc(title)}">`:''}</article>`).join('');
+ const certSection=(certificateCards||images.length)?`<section id="certificates"><div class="wrap"><div class="label">Learning & Recognition</div><h2>Certificates & Achievements</h2><div class="grid">${certificateCards}${images.slice(val('certs').split('\n').filter(x=>x.trim()).length).map((im,i)=>`<article class="card"><h3>${esc(im.name)}</h3><img class="certificate" src="${im.data}" alt="${esc(im.name)}"></article>`).join('')}</div></div></section>`:'';
+ const html=`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="${esc(val('name'))} — ${esc(val('headline'))}"><title>${esc(val('name'))} | EEE Portfolio</title>
+<style>
+:root{--bg:#061323;--panel:#0c2036;--blue:#39a8ff;--cyan:#66e0ff;--white:#edf7ff;--muted:#a8bdd0;--line:rgba(130,190,230,.2)}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font:16px/1.65 Arial,sans-serif}a{color:var(--cyan);text-decoration:none}.wrap{width:min(1120px,90%);margin:auto}header{position:sticky;top:0;z-index:5;background:#061323ed;border-bottom:1px solid var(--line)}nav{min-height:68px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.brand{font-weight:800;color:white}.links{display:flex;gap:18px;flex-wrap:wrap}.links a{color:var(--muted)}.hero{min-height:620px;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 40%,#1769aa55,transparent 45%),linear-gradient(120deg,#061323,#0b2945)}.hero:after{content:"";position:absolute;right:8%;bottom:-5%;width:35%;height:85%;opacity:.5;background:repeating-linear-gradient(72deg,transparent 0 28px,#66e0ff 29px 31px,transparent 32px 55px);clip-path:polygon(48% 0,53% 0,100% 100%,0 100%)}.heroText{position:relative;z-index:1;max-width:720px;padding:80px 0}.label{color:var(--cyan);letter-spacing:2px;text-transform:uppercase;font-size:.8rem;font-weight:bold}.hero h1{font-size:clamp(2.8rem,7vw,5.4rem);line-height:1.06;margin:18px 0}.hero h1 span{color:var(--cyan)}.lead,.muted{color:var(--muted)}.lead{font-size:1.15rem;max-width:650px}.btn{display:inline-block;margin:12px 10px 0 0;padding:11px 18px;border:1px solid var(--blue);border-radius:7px;font-weight:bold}.primary{background:var(--blue);color:#031321}.secondary{color:white}section{padding:70px 0;scroll-margin-top:80px}section:nth-of-type(even){background:#081a2d}h2{font-size:2rem;margin:5px 0 22px}.card{background:linear-gradient(145deg,#102943,#091d31);border:1px solid var(--line);border-radius:14px;padding:22px;margin:12px 0}.card p{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.tag{display:inline-block;padding:6px 11px;margin:5px;border:1px solid #66e0ff44;border-radius:30px;color:#c8efff;background:#39a8ff12}.certificate{display:block;max-width:100%;max-height:420px;object-fit:contain;margin-top:12px;border-radius:8px}.timeline{border-left:3px solid var(--blue)}footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid var(--line)}@media(max-width:700px){nav{padding:12px 0}.hero{min-height:560px}.hero:after{width:60%;right:-20%;opacity:.25}.grid{grid-template-columns:1fr}section{padding:52px 0}}
+</style></head><body><header><div class="wrap"><nav><a class="brand" href="#home">AA / EEE</a><div class="links"><a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#internship">Internship</a><a href="#projects">Projects</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a></div></nav></div></header>
+<main><section class="hero" id="home"><div class="wrap"><div class="heroText"><div class="label">${esc(val('headline'))}</div><h1>Hello, I'm<br><span>${esc(val('name'))}.</span></h1><p class="lead">${esc(val('intro'))}</p><a class="btn primary" href="#about">Explore Portfolio</a><a class="btn secondary" href="${esc(val('linkedin'))}" target="_blank" rel="noopener">LinkedIn Profile</a></div></div></section>
+<section id="about"><div class="wrap"><div class="label">Introduction</div><h2>About Me</h2><div class="card"><p>${esc(val('about'))}</p></div></div></section>
+<section id="education"><div class="wrap"><div class="label">Academic Background</div><h2>Education</h2><div class="card"><h3>B.Tech – Electrical and Electronics Engineering</h3><p>${esc(val('college'))}</p><p><strong>Current semester:</strong> ${esc(val('semester'))}</p><p><strong>Expected graduation:</strong> ${esc(val('graduation'))}</p></div></div></section>
+<section id="skills"><div class="wrap"><div class="label">Technical Foundation</div><h2>Areas of Interest</h2><div class="grid"><div class="card"><h3>Electrical Engineering</h3>${tags(val('electrical'))}</div><div class="card"><h3>Electronics & Technology</h3>${tags(val('electronics'))}</div></div></div></section>
+<section id="internship"><div class="wrap"><div class="label">Industry Exposure</div><h2>Internship Experience</h2><div class="card timeline"><h3>${esc(val('internship'))} Internship</h3><p><strong>Duration:</strong> ${esc(val('duration'))}</p><p>${esc(val('internDetails'))}</p></div></div></section>
+<section id="projects"><div class="wrap"><div class="label">Engineering Work</div><h2>Projects</h2><div class="card"><p>${esc(val('projects'))}</p></div></div></section>${certSection}
+<section id="contact"><div class="wrap"><div class="label">Get in Touch</div><h2>Contact</h2><div class="grid"><div class="card"><h3>LinkedIn</h3><a href="${esc(val('linkedin'))}">Connect professionally</a></div><div class="card"><h3>GitHub</h3><a href="${esc(val('github'))}">View repositories</a></div></div></div></section></main><footer>© ${new Date().getFullYear()} ${esc(val('name'))} · B.Tech Electrical and Electronics Engineering</footer></body></html>`;
+ const blob=new Blob([html],{type:'text/html'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='index.html';a.click();URL.revokeObjectURL(url);status.textContent='Done! Your new index.html has been downloaded. Upload it to GitHub to publish changes.';
+}
+</script>
+</body></html>
